@@ -2,7 +2,9 @@ package com.gesturemouse.mobile;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
+import android.net.Uri;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -43,8 +45,7 @@ public class MainActivity extends Activity {
         box.addView(label("Hand gesture control", 19, Color.WHITE));
         box.addView(label("Use your front camera to move a pointer and tap on your Android screen. Camera frames stay on this device.", 15, 0xffbdc7df));
         status = label("", 15, 0xff81baff); box.addView(status);
-        box.addView(button("Enable accessibility service", () ->
-            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))));
+        box.addView(button("Enable accessibility service", this::showAccessibilityDisclosure));
         start = button("Start hand tracking", () -> {
             if (TrackingService.running) { stopService(new Intent(this, TrackingService.class)); return; }
             if (GestureAccessibility.instance == null) { status.setText("Enable GestureMouse in Accessibility settings first."); return; }
@@ -56,6 +57,17 @@ public class MainActivity extends Activity {
         box.addView(start);
         box.addView(label("Open palm  ·  Move\nPinch thumb + index  ·  Tap\nTwo fingers held  ·  Long press\nFist, move, open  ·  Drag\nThree fingers moving vertically  ·  Scroll", 16, Color.WHITE));
         box.addView(label("Keep your hand in front of the camera. Use the floating Stop button or notification to end tracking.", 14, 0xffbdc7df));
+        box.addView(button("Privacy policy", () -> startActivity(new Intent(Intent.ACTION_VIEW,
+            Uri.parse("https://gesturemouse-mcrm.onrender.com/privacy.html")))));
+    }
+    private void showAccessibilityDisclosure() {
+        new AlertDialog.Builder(this)
+            .setTitle("Accessibility access")
+            .setMessage("GestureMouse uses Android Accessibility to perform taps, long presses, swipes and drags where you point with your hand. It displays a pointer over other apps. It does not read screen content. Camera frames are processed on this device. You can stop tracking or disable the service in Android Settings at any time.")
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Agree and open Settings", (dialog, which) ->
+                startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)))
+            .show();
     }
     private void begin() {
         if (GestureAccessibility.instance != null) {
