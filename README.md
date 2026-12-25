@@ -6,7 +6,7 @@
 
 ## Native Android app
 
-**[Download GestureMouse for Android (APK)](https://github.com/digeesh/hand-mouse/releases/download/android-1/GestureMouse-Android.apk)**
+**[Download GestureMouse for Android (APK)](https://github.com/digeesh/hand-mouse/releases/download/android-3/GestureMouse-Android.apk)**
 
 Install the APK on Android 8.0 or newer. Open GestureMouse, enable its accessibility service in Android settings, then start hand tracking and grant camera access. Android may require you to allow restricted settings for a sideloaded app. Use the floating Stop button to end tracking.
 
