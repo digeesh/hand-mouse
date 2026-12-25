@@ -1,5 +1,23 @@
 # GestureMouse
 
+## Web version and Render deployment
+
+The browser version lives in `web/src`. It uses MediaPipe hand landmarks locally and provides a virtual pointer in the practice workspace. A website cannot control the operating system cursor. Use the Windows application below for system-wide pointer control.
+
+Run the web tests and build with Node.js 20 or newer
+
+```sh
+npm ci
+npm test
+npm run build
+```
+
+The build downloads the pinned hand model and verifies its SHA-256 checksum. Serve `dist` over HTTPS or localhost to enable camera access. Camera frames remain on the visitor's device.
+
+For Render, create a Blueprint from this repository using `render.yaml`. The static site builds with `npm ci && npm run build` and publishes `dist`. Render provides HTTPS on its site URL.
+
+## Windows desktop application
+
 A local Windows camera pointer with adaptive motion filtering, guided reach calibration, optional dwell clicking and live tracking diagnostics.
 
 ## Start

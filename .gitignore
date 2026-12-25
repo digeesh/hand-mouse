@@ -7,3 +7,5 @@ __pycache__/
 .vscode/
 dist/
 build/
+node_modules/
+web/.cache/

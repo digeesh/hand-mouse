@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0e1d">
+  <title>GestureMouse | Hand Gesture Control</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="hand" viewBox="0 0 40 48"><path d="M13 26V10c0-5 6-5 6 0v11-16c0-5 6-5 6 0v16-13c0-5 6-5 6 0v16-9c0-5 6-5 6 0v14c0 11-5 17-15 17-7 0-10-4-14-10L3 28c-3-5 2-9 6-5z"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="#home"><svg class="hand"><use href="#hand"/></svg>Gesture<span>Mouse</span></a>
+    <nav aria-label="Main navigation">
+      <button class="active" data-page="home">⌂ Home</button>
+      <button data-page="about">ⓘ About</button>
+      <button data-page="features">★ Features</button>
+      <button data-page="settings">⚙ Settings</button>
+    </nav>
+    <div class="status" id="cameraStatus"><i></i>Camera off</div>
+  </header>
+  <section class="hero">
+    <h1><svg class="hand"><use href="#hand"/></svg>Mouse <em>Hand Gesture</em> Control</h1>
+    <p>Control your virtual pointer with your hand and camera</p>
+  </section>
+  <main>
+    <section class="feed card">
+      <div class="feed-head"><h2><span class="blue">▣</span> Webcam Feed</h2><span id="feedState">Ready to start</span></div>
+      <div class="camera" id="camera">
+        <div class="placeholder" id="placeholder">
+          <div class="orbit"><svg class="hand"><use href="#hand"/></svg></div>
+          <strong>Camera preview</strong>
+          <p>Start your camera to detect hand gestures.</p>
+          <button class="primary" id="start">Start camera</button>
+        </div>
+        <video id="video" playsinline muted hidden></video>
+        <canvas id="canvas" hidden></canvas>
+      </div>
+      <div class="feed-actions">
+        <button id="stop" hidden>Stop camera</button>
+        <button id="control" disabled>Enable virtual pointer · F8</button>
+        <span id="message" role="status">Camera access is requested only when you start.</span>
+      </div>
+      <div id="calibration" class="calibration" hidden>
+        <strong id="calPrompt"></strong>
+        <button id="capture">Capture · F9</button><button id="cancel">Cancel</button>
+      </div>
+      <div class="metrics">
+        <div><small>TRACKING</small><strong id="tracking">Offline</strong></div>
+        <div><small>FRAME RATE</small><strong id="fps">—</strong></div>
+        <div><small>PINCH RATIO</small><strong id="pinch">—</strong></div>
+      </div>
+      <section class="workspace" id="workspace" aria-label="Virtual pointer practice area">
+        <div class="workspace-head"><div><h2>Virtual workspace</h2><p>Practice gestures here. The virtual pointer stays inside this area.</p></div><button id="resetDesk">Reset</button></div>
+        <div class="desk" id="desk">
+          <div class="desk-inner" id="deskInner">
+            <button class="tile" data-action="count"><span>◉</span> Click counter <b id="count">0</b></button>
+            <button class="tile" data-action="color"><span>✦</span> Change color</button>
+            <p class="desk-note">Try clicking a tile, dragging it with a fist, or scrolling with three fingers.</p>
+          </div>
+          <div id="virtual" hidden></div>
+          <div class="context" id="context" hidden>Virtual right-click</div>
+        </div>
+      </section>
+    </section>
+    <aside>
+      <div class="page active" id="home">
+        <section class="card"><h2><span class="purple">◎</span> Current Action</h2>
+          <div class="action"><strong id="action">Waiting for camera</strong><p id="description">Start the camera to begin hand tracking.</p></div>
+        </section>
+        <section class="card controls"><h2><span class="blue">ϟ</span> Gesture Controls</h2>
+          <ul id="gestureList">
+            <li><span>✋</span>Open palm <b>Move</b></li>
+            <li><span>◉</span>Pinch <b>Click</b></li>
+            <li><span>✌</span>Two fingers <b>Right click</b></li>
+            <li><span>✊</span>Fist <b>Drag</b></li>
+            <li><span>↕</span>Three fingers <b>Scroll</b></li>
+          </ul>
+        </section>
+        <section class="card tips"><h2>✦ Tips</h2><p>Use good lighting and keep your hand visible. Press Esc to pause the virtual pointer.</p></section>
+      </div>
+      <div class="page" id="about">
+        <section class="card"><h2>About GestureMouse</h2><p>GestureMouse tracks your hand in your browser and translates gestures into actions in the virtual workspace.</p><p>Camera frames stay on your device. Browser security prevents this site from moving the system cursor.</p></section>
+      </div>
+      <div class="page" id="features">
+        <section class="card"><h2>★ Features</h2><p>Local hand landmark detection</p><p>Adaptive motion smoothing</p><p>Four-point reach calibration</p><p>Optional dwell clicking</p><p>Gesture practice workspace</p></section>
+      </div>
+      <div class="page" id="settings">
+        <section class="card"><h2>⚙ Settings</h2>
+          <label>Gesture profile <select id="profile"><option value="palm">Palm</option><option value="classic">Classic</option></select></label>
+          <label>Smoothing <b id="smoothValue">65%</b><input id="smooth" type="range" min="10" max="88" value="65"></label>
+          <label>Edge reach <b id="edgeValue">12%</b><input id="edge" type="range" min="4" max="30" value="12"></label>
+          <label class="check"><input id="adaptive" type="checkbox" checked> Adaptive response</label>
+          <label class="check"><input id="dwell" type="checkbox"> Dwell click · 1.2 s</label>
+          <button class="primary" id="calibrate" disabled>Calibrate reach</button>
+          <button id="clearCalibration">Reset calibration</button>
+          <p>Calibration uses four comfortable hand positions. Camera control pauses during calibration.</p>
+        </section>
+      </div>
+    </aside>
+  </main>
+  <footer>GestureMouse · Vision control · On-device tracking</footer>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

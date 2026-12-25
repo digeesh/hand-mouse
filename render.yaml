@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: gesturemouse
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    headers:
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(self), microphone=()
