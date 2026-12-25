@@ -1,5 +1,11 @@
 # GestureMouse
 
+## Live web app
+
+**[Open GestureMouse](https://gesturemouse-mcrm.onrender.com/)**
+
+Use the link on a phone, tablet, or computer. Tap **Start camera**, allow camera access, and enable the virtual pointer to practice gestures.
+
 ## Web version and Render deployment
 
 The browser version lives in `web/src`. It uses MediaPipe hand landmarks locally and provides a virtual pointer in the practice workspace. A website cannot control the operating system cursor. Use the Windows application below for system-wide pointer control.
