@@ -3,6 +3,7 @@ import ctypes
 from ctypes import wintypes
 from collections import deque
 import os
+import sys
 from statistics import median
 from time import monotonic
 import tkinter as tk
@@ -494,6 +495,10 @@ class HandMouse:
 if __name__ == '__main__':
     if os.name != 'nt':
         raise SystemExit('HandMouse currently supports Windows.')
+    if '--self-test' in sys.argv:
+        tracker = mp.solutions.hands.Hands(max_num_hands=1)
+        tracker.close()
+        raise SystemExit(0)
     root = tk.Tk()
     HandMouse(root)
     root.mainloop()

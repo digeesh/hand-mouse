@@ -24,6 +24,10 @@ For Render, create a Blueprint from this repository using `render.yaml`. The sta
 
 ## Windows desktop application
 
+**[Download GestureMouse for Windows (ZIP)](https://github.com/digeesh/hand-mouse/releases/latest/download/GestureMouse-Windows.zip)**
+
+Extract the ZIP, open the GestureMouse folder, and run `GestureMouse.exe`. This download targets 64-bit Windows laptops and PCs. Allow camera access if Windows asks. Press F8 to enable control and Esc to pause.
+
 A local Windows camera pointer with adaptive motion filtering, guided reach calibration, optional dwell clicking and live tracking diagnostics.
 
 ## Start
