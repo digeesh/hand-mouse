@@ -28,7 +28,7 @@ if (-not (Test-Path -LiteralPath $venvPython)) {
 }
 & $venvPython -m pip install --upgrade pip
 if ($LASTEXITCODE -ne 0) { throw 'pip upgrade failed. Check your internet connection.' }
-& $venvPython -m pip install -r requirements.txt
+& $venvPython -m pip install -r requirements-windows.txt
 if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed. Check the messages above.' }
 & $venvPython -c 'import cv2, mediapipe, PIL; print("HandMouse dependencies are ready.")'
 if ($LASTEXITCODE -ne 0) { throw 'Dependency validation failed.' }
