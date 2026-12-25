@@ -1,0 +1,3 @@
+<resources>
+    <string name="service_description">GestureMouse uses your hand movements to perform taps and swipes. It does not read screen content. Stop tracking at any time using the floating Stop button.</string>
+</resources>

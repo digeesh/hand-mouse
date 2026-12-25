@@ -4,6 +4,14 @@
 
 **[Open GestureMouse](https://gesturemouse-mcrm.onrender.com/)**
 
+## Native Android app
+
+**[Download GestureMouse for Android (APK)](https://github.com/digeesh/hand-mouse/releases/download/android-1/GestureMouse-Android.apk)**
+
+Install the APK on Android 8.0 or newer. Open GestureMouse, enable its accessibility service in Android settings, then start hand tracking and grant camera access. Android may require you to allow restricted settings for a sideloaded app. Use the floating Stop button to end tracking.
+
+Open palm moves the pointer, a pinch taps, two fingers held performs a long press, a fist moved then opened drags, and three fingers moving vertically scrolls. Camera processing stays on the device. The APK is a debug-signed build for direct installation.
+
 Use the link on a phone, tablet, or computer. Tap **Start camera**, allow camera access, and enable the virtual pointer to practice gestures.
 
 ## Web version and Render deployment
@@ -24,7 +32,7 @@ For Render, create a Blueprint from this repository using `render.yaml`. The sta
 
 ## Windows desktop application
 
-**[Download GestureMouse for Windows (ZIP)](https://github.com/digeesh/hand-mouse/releases/latest/download/GestureMouse-Windows.zip)**
+**[Download GestureMouse for Windows (ZIP)](https://github.com/digeesh/hand-mouse/releases/download/windows-1/GestureMouse-Windows.zip)**
 
 Extract the ZIP, open the GestureMouse folder, and run `GestureMouse.exe`. This download targets 64-bit Windows laptops and PCs. Allow camera access if Windows asks. Press F8 to enable control and Esc to pause.
 
